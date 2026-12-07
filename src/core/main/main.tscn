@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dhfddieylg1nr"]
+
+[ext_resource type="Script" uid="uid://cpbdew437lo0e" path="res://src/core/main/camera_2d.gd" id="1_5fl30"]
+[ext_resource type="PackedScene" uid="uid://donlqbbt714qq" path="res://src/game/player/player.tscn" id="2_eijcj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
+normal = Vector2(0, -2)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l6w85"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eijcj"]
+normal = Vector2(1, 0)
+
+[node name="Main" type="Node" unique_id=426471603]
+
+[node name="World" type="Node2D" parent="." unique_id=1245053455]
+
+[node name="Camera2D" type="Camera2D" parent="World" unique_id=672317976 node_paths=PackedStringArray("player")]
+position = Vector2(207, 531)
+process_callback = 0
+position_smoothing_enabled = true
+script = ExtResource("1_5fl30")
+player = NodePath("../Entities/Player")
+
+[node name="Level" type="Node2D" parent="World" unique_id=1497648891]
+
+[node name="Boundary" type="StaticBody2D" parent="World/Level" unique_id=513801071]
+
+[node name="bottom" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=1896067657]
+position = Vector2(0, 1080)
+shape = SubResource("WorldBoundaryShape2D_6tu26")
+
+[node name="top" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=875086136]
+shape = SubResource("WorldBoundaryShape2D_l6w85")
+
+[node name="left" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=1243302324]
+shape = SubResource("WorldBoundaryShape2D_eijcj")
+
+[node name="Entities" type="Node2D" parent="World" unique_id=183298642]
+
+[node name="Player" parent="World/Entities" unique_id=1654067819 instance=ExtResource("2_eijcj")]
+position = Vector2(207, 531)

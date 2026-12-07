@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://donlqbbt714qq"]
+
+[ext_resource type="Texture2D" uid="uid://mffa6rmwt61v" path="res://assets/circle.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bdi0c8te15msd" path="res://src/game/player/player.gd" id="1_yr2hd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5fl30"]
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tu26"]
+radius = 45.0
+
+[node name="Player" type="RigidBody2D" unique_id=1654067819]
+physics_material_override = SubResource("PhysicsMaterial_5fl30")
+script = ExtResource("1_yr2hd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650087123]
+scale = Vector2(0.017, 0.017)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=155075589]
+shape = SubResource("CircleShape2D_6tu26")
