@@ -7,21 +7,21 @@
 bounce = 2.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6tu26"]
-radius = 85.0
+radius = 65.0
 
 [node name="Bumper" type="StaticBody2D" unique_id=951083677 groups=["Bumper"]]
 physics_material_override = SubResource("PhysicsMaterial_6tu26")
 script = ExtResource("1_1ewkm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1769722414]
-modulate = Color(0.8995921, 8.374751e-06, 0.57721233, 1)
-scale = Vector2(0.03, 0.03)
-texture = ExtResource("2_lqtwh")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673703634]
-shape = SubResource("CircleShape2D_6tu26")
-
 [node name="Area2D" type="Area2D" parent="." unique_id=638879304]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=758218733]
+shape = SubResource("CircleShape2D_6tu26")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1769722414]
+modulate = Color(0.8995921, 8.374751e-06, 0.57721233, 1)
+scale = Vector2(0.024, 0.024)
+texture = ExtResource("2_lqtwh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673703634]
 shape = SubResource("CircleShape2D_6tu26")
