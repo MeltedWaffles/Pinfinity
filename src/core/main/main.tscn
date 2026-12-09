@@ -5,12 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://donlqbbt714qq" path="res://src/game/player/player.tscn" id="2_eijcj"]
 [ext_resource type="PackedScene" uid="uid://b3ft6pxhh1xxu" path="res://src/game/obstacles/bumper/bumper.tscn" id="3_yfg2f"]
 [ext_resource type="PackedScene" uid="uid://bg0r3c1nispao" path="res://src/game/obstacles/coin/coin.tscn" id="4_yfg2f"]
+[ext_resource type="PackedScene" uid="uid://d3k3ula3clldf" path="res://src/game/obstacles/wall/wall.tscn" id="5_hnitr"]
+[ext_resource type="Script" uid="uid://cj3rwc0m1swtr" path="res://src/game/obstacles/wall/wall.gd" id="6_ahfbv"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
 normal = Vector2(0, -2)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l6w85"]
 normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yfg2f"]
+normal = Vector2(1, 0)
 
 [node name="Main" type="Node" unique_id=426471603]
 
@@ -38,7 +43,14 @@ shape = SubResource("WorldBoundaryShape2D_6tu26")
 [node name="top" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=875086136]
 shape = SubResource("WorldBoundaryShape2D_l6w85")
 
+[node name="left" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=1284833329]
+shape = SubResource("WorldBoundaryShape2D_yfg2f")
+
 [node name="Entities" type="Node2D" parent="World" unique_id=183298642]
+
+[node name="Wall" parent="World/Entities" unique_id=442521583 instance=ExtResource("5_hnitr")]
+position = Vector2(-1000, 0)
+script = ExtResource("6_ahfbv")
 
 [node name="Player" parent="World/Entities" unique_id=1654067819 instance=ExtResource("2_eijcj")]
 position = Vector2(207, 531)

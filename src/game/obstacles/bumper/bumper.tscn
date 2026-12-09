@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3ft6pxhh1xxu"]
 
 [ext_resource type="Script" uid="uid://ssm7um3j0akh" path="res://src/game/obstacles/bumper/bumper.gd" id="1_1ewkm"]
-[ext_resource type="Texture2D" uid="uid://mffa6rmwt61v" path="res://assets/circle.png" id="2_lqtwh"]
+[ext_resource type="Texture2D" uid="uid://872a7xgyf7h1" path="res://assets/bumper.png" id="2_1ewkm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6tu26"]
 bounce = 2.0
@@ -19,9 +19,9 @@ script = ExtResource("1_1ewkm")
 shape = SubResource("CircleShape2D_6tu26")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1769722414]
-modulate = Color(0.8995921, 8.374751e-06, 0.57721233, 1)
-scale = Vector2(0.024, 0.024)
-texture = ExtResource("2_lqtwh")
+position = Vector2(-2, 2)
+scale = Vector2(0.14453125, 0.14453124)
+texture = ExtResource("2_1ewkm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673703634]
 shape = SubResource("CircleShape2D_6tu26")

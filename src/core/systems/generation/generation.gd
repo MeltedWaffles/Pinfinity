@@ -23,7 +23,7 @@ func _ready() -> void:
 	ROW_HEIGHT = get_viewport_rect().size.y/ROWS
 	lane.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	lane.seed = world_seed
-	lane.frequency = 0.1
+	lane.frequency = 0.15
 	
 func _physics_process(_delta: float) -> void:
 	var center := floori(player.global_position.x / COL_WIDTH)
