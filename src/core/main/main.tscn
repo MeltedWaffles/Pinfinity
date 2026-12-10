@@ -11,15 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://kfeax5k4sgqm" path="res://src/game/obstacles/mines/mine.tscn" id="6_qgxaa"]
 [ext_resource type="Texture2D" uid="uid://dkc3864skr4fi" path="res://assets/background.png" id="7_fmjip"]
 [ext_resource type="Texture2D" uid="uid://babv3h7243e24" path="res://assets/barrier.png" id="8_2dki3"]
+[ext_resource type="Theme" uid="uid://o4ihel7jxajr" path="res://assets/text_theme.tres" id="12_mwd4t"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
 normal = Vector2(0, -2)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l6w85"]
 normal = Vector2(0, 1)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yfg2f"]
-normal = Vector2(1, 0)
 
 [node name="Main" type="Node" unique_id=426471603]
 script = ExtResource("1_ahfbv")
@@ -47,9 +45,6 @@ shape = SubResource("WorldBoundaryShape2D_6tu26")
 
 [node name="top" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=875086136]
 shape = SubResource("WorldBoundaryShape2D_l6w85")
-
-[node name="left" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=1284833329]
-shape = SubResource("WorldBoundaryShape2D_yfg2f")
 
 [node name="Background" type="Parallax2D" parent="World/Level" unique_id=576151266]
 scroll_scale = Vector2(0.5, 0.5)
@@ -93,4 +88,48 @@ position = Vector2(200, 540)
 FORCE = 1500.0
 TURN = 0.03
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1749209820]
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1749209820]
+
+[node name="HUD" type="Control" parent="GUI" unique_id=250149587]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/HUD" unique_id=719473510]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 135.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/HUD/MarginContainer" unique_id=2086195282]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Score" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=372649890]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Score" unique_id=1312517409]
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("12_mwd4t")
+text = "Score: "
+vertical_alignment = 1
+
+[node name="Speed" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=686785858]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Speed" unique_id=1158899855]
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("12_mwd4t")
+text = "Speed:"
+horizontal_alignment = 2
+vertical_alignment = 1
