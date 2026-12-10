@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://kfeax5k4sgqm"]
+
+[ext_resource type="Script" uid="uid://bl4xu64703s3b" path="res://src/game/obstacles/mines/mine.gd" id="1_rb1f8"]
+[ext_resource type="Texture2D" uid="uid://872a7xgyf7h1" path="res://assets/bumper.png" id="2_mtksb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a6or8"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rb1f8"]
+radius = 250.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mtksb"]
+radius = 800.0
+
+[node name="Mine" type="StaticBody2D" unique_id=718484084]
+script = ExtResource("1_rb1f8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1567966241]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1254404884]
+shape = SubResource("CircleShape2D_a6or8")
+
+[node name="Radius" type="Area2D" parent="." unique_id=1336742199]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Radius" unique_id=23144013]
+shape = SubResource("CircleShape2D_rb1f8")
+
+[node name="FlingRadius" type="Area2D" parent="." unique_id=1533848055]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlingRadius" unique_id=1870064947]
+shape = SubResource("CircleShape2D_mtksb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612213900]
+modulate = Color(0, 0.8174506, 0.3984835, 1)
+position = Vector2(-2, 2)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("2_mtksb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1779404002]
+shape = SubResource("CircleShape2D_a6or8")

@@ -6,7 +6,15 @@ var to_mouse: Vector2
 @export var TURN = 0.03
 
 func _ready() -> void:
+	Main.player = self
 	add_to_group("Player")
+
+func init() -> void:
+	global_position = Vector2(200, 540)
+	linear_velocity = Vector2.ZERO
+
+func death() -> void:
+	Main.reset_level()
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	mousePos = get_global_mouse_position()

@@ -1,11 +1,11 @@
 extends Node2D
 
-const COL_WIDTH := 300
+const COL_WIDTH := 300.0
 const ROWS: = 7
 var ROW_HEIGHT = 0
-const SAFE_AREA := 500
-const ACTIVE_RADIUS := 1500
-const OFFSET_RANGE := 100
+const SAFE_AREA := 500.0
+const ACTIVE_RADIUS := 1500.0
+const OFFSET_RANGE := 100.0
 
 @onready var player: RigidBody2D = $"../../Entities/Player"
 
@@ -19,7 +19,19 @@ var removed: Dictionary = {}
 
 @export var obstacles: Array[PackedScene]
 
+func reset() -> void:
+	rng.randomize()
+	world_seed = rng.seed
+	
+	for col in active.keys():
+		free_column(col)
+
+	active.clear()
+	removed.clear()
+
 func _ready() -> void:
+	Main.level_gen = self
+	
 	ROW_HEIGHT = get_viewport_rect().size.y/ROWS
 	lane.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	lane.seed = world_seed
@@ -72,8 +84,13 @@ func generate_column(col: int) -> Array:
 			prev = false
 
 			continue
+		var obstacle: StaticBody2D
 		
-		var obstacle: StaticBody2D = obstacles[0].instantiate()
+		if randi_range(1,5) == 1:
+			obstacle = obstacles[2].instantiate()
+		else:
+			obstacle = obstacles[0].instantiate()
+		
 		obstacle.global_position = Vector2(ox + bx, oy + by)
 		add_child(obstacle)
 		output.append(obstacle)

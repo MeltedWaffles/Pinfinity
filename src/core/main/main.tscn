@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dhfddieylg1nr"]
 
 [ext_resource type="Script" uid="uid://cpbdew437lo0e" path="res://src/core/main/camera_2d.gd" id="1_5fl30"]
+[ext_resource type="Script" uid="uid://dqgvkl3h0vvl" path="res://src/core/main/Main.gd" id="1_ahfbv"]
 [ext_resource type="Script" uid="uid://baysyb2fyf2bi" path="res://src/core/systems/generation/generation.gd" id="2_5fl30"]
 [ext_resource type="PackedScene" uid="uid://donlqbbt714qq" path="res://src/game/player/player.tscn" id="2_eijcj"]
 [ext_resource type="PackedScene" uid="uid://b3ft6pxhh1xxu" path="res://src/game/obstacles/bumper/bumper.tscn" id="3_yfg2f"]
 [ext_resource type="PackedScene" uid="uid://bg0r3c1nispao" path="res://src/game/obstacles/coin/coin.tscn" id="4_yfg2f"]
 [ext_resource type="PackedScene" uid="uid://d3k3ula3clldf" path="res://src/game/obstacles/wall/wall.tscn" id="5_hnitr"]
 [ext_resource type="Script" uid="uid://cj3rwc0m1swtr" path="res://src/game/obstacles/wall/wall.gd" id="6_ahfbv"]
+[ext_resource type="PackedScene" uid="uid://kfeax5k4sgqm" path="res://src/game/obstacles/mines/mine.tscn" id="6_qgxaa"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
 normal = Vector2(0, -2)
@@ -18,13 +20,14 @@ normal = Vector2(0, 1)
 normal = Vector2(1, 0)
 
 [node name="Main" type="Node" unique_id=426471603]
+script = ExtResource("1_ahfbv")
 
 [node name="World" type="Node2D" parent="." unique_id=1245053455]
 
 [node name="Level" type="Node2D" parent="World" unique_id=1497648891]
 
 [node name="Camera2D" type="Camera2D" parent="World/Level" unique_id=65278753]
-position = Vector2(207, 531)
+position = Vector2(200, 540)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
@@ -32,7 +35,7 @@ script = ExtResource("1_5fl30")
 
 [node name="LevelGen" type="Node2D" parent="World/Level" unique_id=860482477]
 script = ExtResource("2_5fl30")
-obstacles = Array[PackedScene]([ExtResource("3_yfg2f"), ExtResource("4_yfg2f")])
+obstacles = Array[PackedScene]([ExtResource("3_yfg2f"), ExtResource("4_yfg2f"), ExtResource("6_qgxaa")])
 
 [node name="Boundary" type="StaticBody2D" parent="World/Level" unique_id=513801071]
 
@@ -53,4 +56,4 @@ position = Vector2(-1000, 0)
 script = ExtResource("6_ahfbv")
 
 [node name="Player" parent="World/Entities" unique_id=1654067819 instance=ExtResource("2_eijcj")]
-position = Vector2(207, 531)
+position = Vector2(200, 540)
