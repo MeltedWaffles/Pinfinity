@@ -7,15 +7,17 @@ extends StaticBody2D
 @onready var fling_radius: Area2D = $FlingRadius
 
 var tween: Tween
+var tween2: Tween
 
 func _ready() -> void:
 	area_2d.body_entered.connect(_on_body_entered)
-	rotation = rad_to_deg(randf_range(0,360))
 
 func _on_body_entered(body: CollisionObject2D):
 	if body.is_in_group("Player"):
 		tween = create_tween()
-		tween.tween_property(sprite, "scale", base_scale * 1.3, 1).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_IN_OUT)
+		tween2 = create_tween()
+		tween.tween_property(sprite, "scale", base_scale * 1.4, 1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		tween2.tween_property(sprite, "modulate", Color("f70056"), 1).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		await tween.finished
 
 		for body2 in fling_radius.get_overlapping_bodies():

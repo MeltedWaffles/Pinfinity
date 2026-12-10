@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://d3k3ula3clldf" path="res://src/game/obstacles/wall/wall.tscn" id="5_hnitr"]
 [ext_resource type="Script" uid="uid://cj3rwc0m1swtr" path="res://src/game/obstacles/wall/wall.gd" id="6_ahfbv"]
 [ext_resource type="PackedScene" uid="uid://kfeax5k4sgqm" path="res://src/game/obstacles/mines/mine.tscn" id="6_qgxaa"]
+[ext_resource type="Texture2D" uid="uid://dkc3864skr4fi" path="res://assets/background.png" id="7_fmjip"]
+[ext_resource type="Texture2D" uid="uid://babv3h7243e24" path="res://assets/barrier.png" id="8_2dki3"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
 normal = Vector2(0, -2)
@@ -49,6 +51,37 @@ shape = SubResource("WorldBoundaryShape2D_l6w85")
 [node name="left" type="CollisionShape2D" parent="World/Level/Boundary" unique_id=1284833329]
 shape = SubResource("WorldBoundaryShape2D_yfg2f")
 
+[node name="Background" type="Parallax2D" parent="World/Level" unique_id=576151266]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1920, 1080)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Level/Background" unique_id=197256557]
+z_index = -100
+position = Vector2(960, 540)
+texture = ExtResource("7_fmjip")
+
+[node name="Background2" type="Parallax2D" parent="World/Level" unique_id=1915374908]
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Level/Background2" unique_id=537158796]
+modulate = Color(0.8117647, 0.7490196, 0.4509804, 0.5294118)
+z_index = -100
+position = Vector2(960, 540)
+texture = ExtResource("8_2dki3")
+
+[node name="Background3" type="Parallax2D" parent="World/Level" unique_id=1173103853]
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Level/Background3" unique_id=1971440934]
+modulate = Color(0.8117647, 0.7490196, 0.4509804, 0.5294118)
+z_index = -100
+position = Vector2(960, 540)
+scale = Vector2(-1, -1)
+texture = ExtResource("8_2dki3")
+
 [node name="Entities" type="Node2D" parent="World" unique_id=183298642]
 
 [node name="Wall" parent="World/Entities" unique_id=442521583 instance=ExtResource("5_hnitr")]
@@ -57,3 +90,7 @@ script = ExtResource("6_ahfbv")
 
 [node name="Player" parent="World/Entities" unique_id=1654067819 instance=ExtResource("2_eijcj")]
 position = Vector2(200, 540)
+FORCE = 1500.0
+TURN = 0.03
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1749209820]

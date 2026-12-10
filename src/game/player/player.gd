@@ -2,7 +2,7 @@ extends RigidBody2D
 
 var mousePos: Vector2 
 var to_mouse: Vector2
-@export var FORCE = 1500
+@export var FORCE = 1500.0
 @export var TURN = 0.03
 
 func _ready() -> void:

@@ -9,7 +9,7 @@ normal = Vector2(1, 0)
 shape = SubResource("WorldBoundaryShape2D_6tu26")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=301286735]
-offset_left = -198.0
-offset_top = -196.0
-offset_bottom = 1236.0
+offset_left = -1730.0
+offset_top = -553.0
+offset_bottom = 1593.0
 color = Color(0, 0, 0, 1)
