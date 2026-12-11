@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cjkmy5m18ljqy"]
+
+[ext_resource type="Script" uid="uid://b07v66w1jtkvk" path="res://src/core/main/menu.gd" id="1_x4yrn"]
+
+[node name="Menu" type="Node" unique_id=630003095]
+
+[node name="Background" type="Node2D" parent="." unique_id=370897275]
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1006717288]
+
+[node name="Menu" type="Control" parent="GUI" unique_id=784109551]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x4yrn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Menu" unique_id=1639941964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="MarginContainer" parent="GUI/Menu/VBoxContainer" unique_id=2006385374]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 90
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 90
+
+[node name="Label" type="Label" parent="GUI/Menu/VBoxContainer/Title" unique_id=1687215774]
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "PLACEHOLDER TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GUI/Menu/VBoxContainer/Title" unique_id=1192562668]
+layout_mode = 2
+
+[node name="MenuButtons" type="MarginContainer" parent="GUI/Menu/VBoxContainer" unique_id=1369889636]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 550
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 550
+theme_override_constants/margin_bottom = 200
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Menu/VBoxContainer/MenuButtons" unique_id=1168065869]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Play" type="Button" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer" unique_id=357414695]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 80
+text = "PLAY"
+
+[node name="Options" type="Button" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer" unique_id=794498759]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 80
+text = "OPTIONS
+"

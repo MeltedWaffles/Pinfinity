@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://kfeax5k4sgqm" path="res://src/game/obstacles/mines/mine.tscn" id="6_qgxaa"]
 [ext_resource type="Texture2D" uid="uid://dkc3864skr4fi" path="res://assets/background.png" id="7_fmjip"]
 [ext_resource type="Texture2D" uid="uid://babv3h7243e24" path="res://assets/barrier.png" id="8_2dki3"]
+[ext_resource type="Script" uid="uid://cxdkmqm4agqxy" path="res://src/core/main/hud.gd" id="12_bhps3"]
 [ext_resource type="Theme" uid="uid://o4ihel7jxajr" path="res://assets/text_theme.tres" id="12_mwd4t"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
@@ -95,6 +96,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+script = ExtResource("12_bhps3")
 
 [node name="MarginContainer" type="MarginContainer" parent="GUI/HUD" unique_id=719473510]
 layout_mode = 1
