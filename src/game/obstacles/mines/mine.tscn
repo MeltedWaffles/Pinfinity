@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bl4xu64703s3b" path="res://src/game/obstacles/mines/mine.gd" id="1_rb1f8"]
 [ext_resource type="Texture2D" uid="uid://d02di2r3jdupb" path="res://assets/mine.png" id="2_rb1f8"]
+[ext_resource type="AudioStream" uid="uid://da2errrrc4ako" path="res://assets/charge.mp3" id="3_a6or8"]
+[ext_resource type="AudioStream" uid="uid://bchyluusyc6ht" path="res://assets/boom.mp3" id="4_34epc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a6or8"]
 radius = 100.0
@@ -11,6 +13,18 @@ radius = 250.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mtksb"]
 radius = 800.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_lu4vr"]
+random_pitch = 1.0717734
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("3_a6or8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_axpll"]
+random_pitch = 1.0717734
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("4_34epc")
 
 [node name="Mine" type="StaticBody2D" unique_id=718484084]
 script = ExtResource("1_rb1f8")
@@ -37,3 +51,19 @@ shape = SubResource("CircleShape2D_a6or8")
 position = Vector2(-2, 2)
 scale = Vector2(0.23, 0.23)
 texture = ExtResource("2_rb1f8")
+
+[node name="charge" type="AudioStreamPlayer2D" parent="." unique_id=1095391534]
+position = Vector2(-2, 2)
+scale = Vector2(0.23, 0.23)
+stream = SubResource("AudioStreamRandomizer_lu4vr")
+max_distance = 5000.0
+max_polyphony = 10
+
+[node name="boom" type="AudioStreamPlayer2D" parent="." unique_id=733309317]
+position = Vector2(-2, 2)
+scale = Vector2(0.23, 0.23)
+stream = SubResource("AudioStreamRandomizer_axpll")
+volume_db = 1.0
+max_distance = 5000.0
+attenuation = 0.96593636
+max_polyphony = 10

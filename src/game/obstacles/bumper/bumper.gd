@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 @onready var area_2d: Area2D = $Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var base_scale = sprite.scale
@@ -13,6 +15,7 @@ func _on_body_entered(body: CollisionObject2D):
 	
 	if body.is_in_group("Player"):
 		body.apply_central_impulse((body.global_position - area_2d.global_position).normalized() * 500)
+		audio.play()
 		
 		if tween:
 			tween.kill()

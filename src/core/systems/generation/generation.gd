@@ -4,7 +4,7 @@ const COL_WIDTH := 300.0
 const ROWS: = 7
 var ROW_HEIGHT = 0
 const SAFE_AREA := 500.0
-const ACTIVE_RADIUS := 1500.0
+const ACTIVE_RADIUS := 2000.0
 const OFFSET_RANGE := 100.0
 
 @onready var player: RigidBody2D = $"../../Entities/Player"

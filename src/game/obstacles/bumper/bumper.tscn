@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://ssm7um3j0akh" path="res://src/game/obstacles/bumper/bumper.gd" id="1_1ewkm"]
 [ext_resource type="Texture2D" uid="uid://872a7xgyf7h1" path="res://assets/bumper.png" id="2_1ewkm"]
+[ext_resource type="AudioStream" uid="uid://bm5rnm118fig1" path="res://assets/bounce.wav" id="3_lqtwh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6tu26"]
 bounce = 2.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6tu26"]
 radius = 65.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xjq6f"]
+random_pitch = 1.0717734
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("3_lqtwh")
 
 [node name="Bumper" type="StaticBody2D" unique_id=951083677 groups=["Bumper"]]
 physics_material_override = SubResource("PhysicsMaterial_6tu26")
@@ -25,3 +32,8 @@ texture = ExtResource("2_1ewkm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673703634]
 shape = SubResource("CircleShape2D_6tu26")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=737122230]
+stream = SubResource("AudioStreamRandomizer_xjq6f")
+volume_db = 2.0
+max_polyphony = 10
