@@ -9,10 +9,20 @@
 [ext_resource type="PackedScene" uid="uid://d3k3ula3clldf" path="res://src/game/obstacles/wall/wall.tscn" id="5_hnitr"]
 [ext_resource type="Script" uid="uid://cj3rwc0m1swtr" path="res://src/game/obstacles/wall/wall.gd" id="6_ahfbv"]
 [ext_resource type="PackedScene" uid="uid://kfeax5k4sgqm" path="res://src/game/obstacles/mines/mine.tscn" id="6_qgxaa"]
+[ext_resource type="PackedScene" uid="uid://dmckd7y161dgf" path="res://src/game/obstacles/booster/booster.tscn" id="7_bhkgo"]
 [ext_resource type="Texture2D" uid="uid://dkc3864skr4fi" path="res://assets/background.png" id="7_fmjip"]
 [ext_resource type="Texture2D" uid="uid://babv3h7243e24" path="res://assets/barrier.png" id="8_2dki3"]
 [ext_resource type="Script" uid="uid://cxdkmqm4agqxy" path="res://src/core/main/hud.gd" id="12_bhps3"]
-[ext_resource type="Theme" uid="uid://o4ihel7jxajr" path="res://assets/text_theme.tres" id="12_mwd4t"]
+[ext_resource type="Theme" uid="uid://o4ihel7jxajr" path="res://assets/theme.tres" id="12_mwd4t"]
+[ext_resource type="FontFile" uid="uid://bd3jg1ml0ol3v" path="res://assets/Take Coffee.ttf" id="15_jjlsw"]
+[ext_resource type="Script" uid="uid://db0hmsgave0uk" path="res://src/core/main/game_over.gd" id="16_6y0g1"]
+[ext_resource type="Texture2D" uid="uid://boc2lr6jcmrbu" path="res://assets/button.png" id="16_ls7kt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6tu26"]
+font_size = 120
+
+[sub_resource type="LabelSettings" id="LabelSettings_ls7kt"]
+font_size = 80
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
 normal = Vector2(0, -2)
@@ -21,9 +31,239 @@ normal = Vector2(0, -2)
 normal = Vector2(0, 1)
 
 [node name="Main" type="Node" unique_id=426471603]
+process_mode = 3
 script = ExtResource("1_ahfbv")
 
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1749209820]
+
+[node name="GameOver" type="Control" parent="GUI" unique_id=764012956]
+process_mode = 2
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("16_6y0g1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/GameOver" unique_id=528058632]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="GUI/GameOver/VBoxContainer" unique_id=784256153]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GUI/GameOver/VBoxContainer/CenterContainer" unique_id=727801454]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("15_jjlsw")
+theme_override_font_sizes/font_size = 200
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_6tu26")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="score" type="Label" parent="GUI/GameOver/VBoxContainer" unique_id=229679217]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("15_jjlsw")
+theme_override_font_sizes/font_size = 150
+text = "Score:"
+label_settings = SubResource("LabelSettings_ls7kt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtons" type="MarginContainer" parent="GUI/GameOver/VBoxContainer" unique_id=2124851360]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 700
+theme_override_constants/margin_top = 101
+theme_override_constants/margin_right = 700
+theme_override_constants/margin_bottom = 200
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/GameOver/VBoxContainer/MenuButtons" unique_id=1818342779]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Menu" type="Button" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer" unique_id=502111057]
+process_mode = 2
+z_index = 20
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 80
+text = "PLAY"
+
+[node name="CenterContainer" type="CenterContainer" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer/Menu" unique_id=132646254]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -487.5
+offset_right = 475.0
+offset_bottom = 412.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer/Menu/CenterContainer" unique_id=253349242]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("16_ls7kt")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer/Menu/CenterContainer/TextureRect" unique_id=682573382]
+z_index = 15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = 277.0
+offset_right = -62.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("15_jjlsw")
+theme_override_font_sizes/font_size = 100
+text = "MENU
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer" unique_id=855848992]
+process_mode = 2
+z_index = 20
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 80
+text = "PLAY"
+
+[node name="CenterContainer" type="CenterContainer" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer/Retry" unique_id=777551755]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -487.5
+offset_right = 475.0
+offset_bottom = 412.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer/Retry/CenterContainer" unique_id=1257427996]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("16_ls7kt")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="GUI/GameOver/VBoxContainer/MenuButtons/VBoxContainer/Retry/CenterContainer/TextureRect" unique_id=1901895387]
+z_index = 15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = 219.5
+offset_right = -62.0
+offset_bottom = -148.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("15_jjlsw")
+theme_override_font_sizes/font_size = 100
+text = "RETRY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GUI/GameOver" unique_id=151462334]
+self_modulate = Color(0, 0, 0, 0.42352942)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="Control" parent="GUI" unique_id=250149587]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("12_bhps3")
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/HUD" unique_id=719473510]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 135.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/HUD/MarginContainer" unique_id=2086195282]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Score" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=372649890]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Score" unique_id=1312517409]
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("12_mwd4t")
+theme_override_fonts/font = ExtResource("15_jjlsw")
+text = "Score: "
+vertical_alignment = 1
+
+[node name="Lives" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=305208777]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Lives" unique_id=1961485757]
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("12_mwd4t")
+theme_override_fonts/font = ExtResource("15_jjlsw")
+text = "Lives: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=686785858]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Speed" unique_id=1158899855]
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("12_mwd4t")
+theme_override_fonts/font = ExtResource("15_jjlsw")
+text = "Speed:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="World" type="Node2D" parent="." unique_id=1245053455]
+process_mode = 1
 
 [node name="Level" type="Node2D" parent="World" unique_id=1497648891]
 
@@ -36,7 +276,7 @@ script = ExtResource("1_5fl30")
 
 [node name="LevelGen" type="Node2D" parent="World/Level" unique_id=860482477]
 script = ExtResource("2_5fl30")
-obstacles = Array[PackedScene]([ExtResource("3_yfg2f"), ExtResource("4_yfg2f"), ExtResource("6_qgxaa")])
+obstacles = Array[PackedScene]([ExtResource("3_yfg2f"), ExtResource("4_yfg2f"), ExtResource("6_qgxaa"), ExtResource("7_bhkgo")])
 
 [node name="Boundary" type="StaticBody2D" parent="World/Level" unique_id=513801071]
 
@@ -86,52 +326,3 @@ script = ExtResource("6_ahfbv")
 
 [node name="Player" parent="World/Entities" unique_id=1654067819 instance=ExtResource("2_eijcj")]
 position = Vector2(200, 540)
-FORCE = 1500.0
-TURN = 0.03
-
-[node name="GUI" type="CanvasLayer" parent="." unique_id=1749209820]
-
-[node name="HUD" type="Control" parent="GUI" unique_id=250149587]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-script = ExtResource("12_bhps3")
-
-[node name="MarginContainer" type="MarginContainer" parent="GUI/HUD" unique_id=719473510]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 135.0
-grow_horizontal = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="HBoxContainer" type="HBoxContainer" parent="GUI/HUD/MarginContainer" unique_id=2086195282]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Score" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=372649890]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Score" unique_id=1312517409]
-layout_mode = 2
-size_flags_vertical = 1
-theme = ExtResource("12_mwd4t")
-text = "Score: "
-vertical_alignment = 1
-
-[node name="Speed" type="MarginContainer" parent="GUI/HUD/MarginContainer/HBoxContainer" unique_id=686785858]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="GUI/HUD/MarginContainer/HBoxContainer/Speed" unique_id=1158899855]
-layout_mode = 2
-size_flags_vertical = 1
-theme = ExtResource("12_mwd4t")
-text = "Speed:"
-horizontal_alignment = 2
-vertical_alignment = 1

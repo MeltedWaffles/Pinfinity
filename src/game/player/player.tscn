@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdi0c8te15msd" path="res://src/game/player/player.gd" id="1_yr2hd"]
 [ext_resource type="Texture2D" uid="uid://b27decjxp2xhp" path="res://assets/player.png" id="2_yr2hd"]
+[ext_resource type="AudioStream" uid="uid://ffhselqr3pa1" path="res://assets/damage.mp3" id="3_3sks1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5fl30"]
 bounce = 0.5
@@ -10,10 +11,10 @@ bounce = 0.5
 radius = 45.0
 
 [node name="Player" type="RigidBody2D" unique_id=1654067819]
+collision_layer = 3
+collision_mask = 3
 physics_material_override = SubResource("PhysicsMaterial_5fl30")
 script = ExtResource("1_yr2hd")
-FORCE = null
-TURN = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650087123]
 scale = Vector2(0.12304689, 0.1230469)
@@ -21,3 +22,7 @@ texture = ExtResource("2_yr2hd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=155075589]
 shape = SubResource("CircleShape2D_6tu26")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1807060332]
+stream = ExtResource("3_3sks1")
+max_polyphony = 10

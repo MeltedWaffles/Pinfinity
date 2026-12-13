@@ -14,7 +14,7 @@ func init() -> void:
 	reset_smoothing()
 	offset = Vector2.ZERO
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	global_position.x = player.global_position.x
 	var target: Vector2 = Vector2(max(0, player.linear_velocity.x) ** 0.6,0) * 5
 	offset = lerp(offset, target, delta * RESPONSIVENESS)

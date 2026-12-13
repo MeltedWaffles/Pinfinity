@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://d3k3ula3clldf"]
 
+[ext_resource type="Texture2D" uid="uid://xppxc82ohtx3" path="res://assets/wall.png" id="1_c1ftd"]
+[ext_resource type="Texture2D" uid="uid://cjxp7d4o2yn6w" path="res://assets/pin arm.png" id="2_muq10"]
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6tu26"]
 normal = Vector2(1, 0)
 
@@ -9,7 +12,24 @@ normal = Vector2(1, 0)
 shape = SubResource("WorldBoundaryShape2D_6tu26")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=301286735]
-offset_left = -1730.0
-offset_top = -553.0
-offset_bottom = 1593.0
-color = Color(0, 0, 0, 1)
+offset_left = -1868.0
+offset_top = -591.0
+offset_right = -138.0
+offset_bottom = 1555.0
+color = Color(0.5254902, 0.08235294, 0.21176471, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=960365491]
+position = Vector2(-358.44458, 566.99994)
+scale = Vector2(1.2037035, 1.2037035)
+texture = ExtResource("1_c1ftd")
+
+[node name="armbottom" type="Sprite2D" parent="." unique_id=365436423]
+position = Vector2(-45, 1019)
+scale = Vector2(0.953125, 0.9531249)
+texture = ExtResource("2_muq10")
+
+[node name="armtop" type="Sprite2D" parent="." unique_id=1458483820]
+position = Vector2(-38, 70.00001)
+rotation = 3.1415927
+scale = Vector2(0.953125, 0.9531249)
+texture = ExtResource("2_muq10")

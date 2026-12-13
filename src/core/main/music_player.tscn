@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cvxrjubwoinxf"]
+
+[ext_resource type="AudioStream" uid="uid://m8qqiynmbyah" path="res://assets/music.ogg" id="1_2x1gv"]
+[ext_resource type="AudioStream" uid="uid://bhtipq6asqs5g" path="res://assets/drums.ogg" id="3_h3ppw"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=1737290380]
+process_mode = 3
+stream = ExtResource("1_2x1gv")
+autoplay = true
+parameters/looping = true
+
+[node name="Drums" type="AudioStreamPlayer" parent="." unique_id=1427493806]
+stream = ExtResource("3_h3ppw")
+volume_db = -80.0
+autoplay = true
+parameters/looping = true

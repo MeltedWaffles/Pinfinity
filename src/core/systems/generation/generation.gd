@@ -37,6 +37,9 @@ func _ready() -> void:
 	lane.seed = world_seed
 	lane.frequency = 0.15
 	
+	var drums: AudioStreamPlayer = MusicPlayer.get_node("Drums")
+	drums.volume_db = 0
+	
 func _physics_process(_delta: float) -> void:
 	var center := floori(player.global_position.x / COL_WIDTH)
 	if center == last_center:
@@ -77,10 +80,16 @@ func generate_column(col: int) -> Array:
 		
 		if row == safe or rand > density or removed.has(Vector2i(col, row)) or prev:
 			if row == safe:
-				var coin: Area2D = obstacles[1].instantiate()
-				coin.global_position = Vector2(bx, by)
-				add_child(coin)
-				output.append(coin)	
+				if randi_range(1,22) == 1:
+					var booster: Area2D = obstacles[3].instantiate()
+					booster.global_position = Vector2(bx, by)
+					add_child(booster)
+					output.append(booster)	
+				else:
+					var coin: Area2D = obstacles[1].instantiate()
+					coin.global_position = Vector2(bx, by)
+					add_child(coin)
+					output.append(coin)	
 			prev = false
 
 			continue
@@ -92,6 +101,8 @@ func generate_column(col: int) -> Array:
 			obstacle = obstacles[0].instantiate()
 		
 		obstacle.global_position = Vector2(ox + bx, oy + by)
+		obstacle.collision_layer = 2
+		obstacle.collision_mask = 2
 		add_child(obstacle)
 		output.append(obstacle)
 		prev = true

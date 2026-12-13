@@ -1,10 +1,60 @@
 [gd_scene format=3 uid="uid://cjkmy5m18ljqy"]
 
+[ext_resource type="Texture2D" uid="uid://dkc3864skr4fi" path="res://assets/background.png" id="1_beegc"]
 [ext_resource type="Script" uid="uid://b07v66w1jtkvk" path="res://src/core/main/menu.gd" id="1_x4yrn"]
+[ext_resource type="PackedScene" uid="uid://kfeax5k4sgqm" path="res://src/game/obstacles/mines/mine.tscn" id="2_3w5xm"]
+[ext_resource type="PackedScene" uid="uid://b3ft6pxhh1xxu" path="res://src/game/obstacles/bumper/bumper.tscn" id="3_wu7t7"]
+[ext_resource type="PackedScene" uid="uid://dmckd7y161dgf" path="res://src/game/obstacles/booster/booster.tscn" id="4_3w5xm"]
+[ext_resource type="Texture2D" uid="uid://bshkkfunik5tg" path="res://assets/logo.png" id="6_wu7t7"]
+[ext_resource type="Texture2D" uid="uid://boc2lr6jcmrbu" path="res://assets/button.png" id="7_8sy56"]
+[ext_resource type="FontFile" uid="uid://bd3jg1ml0ol3v" path="res://assets/Take Coffee.ttf" id="8_smwwd"]
 
 [node name="Menu" type="Node" unique_id=630003095]
 
 [node name="Background" type="Node2D" parent="." unique_id=370897275]
+
+[node name="Background" type="Parallax2D" parent="Background" unique_id=1129341809]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1920, 1080)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Background" unique_id=1230052629]
+z_index = -100
+position = Vector2(960, 540)
+texture = ExtResource("1_beegc")
+
+[node name="Mine" parent="Background" unique_id=718484084 instance=ExtResource("2_3w5xm")]
+position = Vector2(315, 850)
+
+[node name="Mine2" parent="Background" unique_id=1722560398 instance=ExtResource("2_3w5xm")]
+position = Vector2(1663, 363)
+
+[node name="Mine3" parent="Background" unique_id=478545259 instance=ExtResource("2_3w5xm")]
+position = Vector2(41, 48)
+
+[node name="Bumper" parent="Background" unique_id=951083677 instance=ExtResource("3_wu7t7")]
+position = Vector2(367, 443)
+
+[node name="Bumper2" parent="Background" unique_id=1094927255 instance=ExtResource("3_wu7t7")]
+position = Vector2(1622, 762)
+
+[node name="Bumper3" parent="Background" unique_id=693975541 instance=ExtResource("3_wu7t7")]
+position = Vector2(1007, 845)
+
+[node name="Bumper4" parent="Background" unique_id=1639757303 instance=ExtResource("3_wu7t7")]
+position = Vector2(806, 985)
+
+[node name="Bumper5" parent="Background" unique_id=719749842 instance=ExtResource("3_wu7t7")]
+position = Vector2(1236, 81)
+
+[node name="Bumper6" parent="Background" unique_id=1266533303 instance=ExtResource("3_wu7t7")]
+position = Vector2(1899, 1076)
+
+[node name="Area2D" parent="Background" unique_id=1956061381 instance=ExtResource("4_3w5xm")]
+position = Vector2(1490, 1056)
+
+[node name="Area2D2" parent="Background" unique_id=1201026580 instance=ExtResource("4_3w5xm")]
+position = Vector2(-2, 333)
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=1006717288]
 
@@ -25,32 +75,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="MarginContainer" parent="GUI/Menu/VBoxContainer" unique_id=2006385374]
-custom_minimum_size = Vector2(0, 400)
+[node name="CenterContainer" type="CenterContainer" parent="GUI/Menu/VBoxContainer" unique_id=827680715]
 layout_mode = 2
-theme_override_constants/margin_left = 200
-theme_override_constants/margin_top = 90
-theme_override_constants/margin_right = 200
-theme_override_constants/margin_bottom = 90
+size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="GUI/Menu/VBoxContainer/Title" unique_id=1687215774]
-z_index = 10
+[node name="TextureRect" type="TextureRect" parent="GUI/Menu/VBoxContainer/CenterContainer" unique_id=1685444991]
+custom_minimum_size = Vector2(960, 540)
 layout_mode = 2
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "PLACEHOLDER TITLE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="GUI/Menu/VBoxContainer/Title" unique_id=1192562668]
-layout_mode = 2
+texture = ExtResource("6_wu7t7")
+expand_mode = 1
 
 [node name="MenuButtons" type="MarginContainer" parent="GUI/Menu/VBoxContainer" unique_id=1369889636]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 550
-theme_override_constants/margin_top = 150
+theme_override_constants/margin_top = 101
 theme_override_constants/margin_right = 550
 theme_override_constants/margin_bottom = 200
 
@@ -59,14 +98,48 @@ layout_mode = 2
 theme_override_constants/separation = 50
 
 [node name="Play" type="Button" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer" unique_id=357414695]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 80
 text = "PLAY"
 
-[node name="Options" type="Button" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer" unique_id=794498759]
-layout_mode = 2
+[node name="CenterContainer" type="CenterContainer" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer/Play" unique_id=162290102]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -487.5
+offset_right = 475.0
+offset_bottom = 412.5
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 80
-text = "OPTIONS
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer/Play/CenterContainer" unique_id=230847948]
+custom_minimum_size = Vector2(880, 880)
+layout_mode = 2
+texture = ExtResource("7_8sy56")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="GUI/Menu/VBoxContainer/MenuButtons/VBoxContainer/Play/CenterContainer/TextureRect" unique_id=1073944212]
+z_index = 15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = 400.0
+offset_right = -62.0
+offset_bottom = -203.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_smwwd")
+theme_override_font_sizes/font_size = 100
+text = "PLAY
 "
+horizontal_alignment = 1
+vertical_alignment = 1
